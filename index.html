@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auditoría Inteligente · Tres proyectos, una misión</title>
+<meta name="description" content="La relación entre tres proyectos de snflx: auditoría técnica con IA, evaluación ética web y detección de riesgos en sistemas informáticos." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #060912;
+    --bg-2: #0a0f1d;
+    --surface: rgba(255, 255, 255, 0.035);
+    --surface-strong: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #eef2ff;
+    --muted: #9aa6c4;
+    --muted-2: #6b7797;
+    --indigo: #818cf8;
+    --indigo-2: #6366f1;
+    --emerald: #34d399;
+    --emerald-2: #10b981;
+    --amber: #fbbf24;
+    --amber-2: #f59e0b;
+    --cyan: #22d3ee;
+    --radius: 20px;
+    --maxw: 1180px;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(129, 140, 248, 0.35); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .bg-fx {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(900px 600px at 15% -5%, rgba(99, 102, 241, 0.18), transparent 60%),
+      radial-gradient(800px 600px at 85% 0%, rgba(16, 185, 129, 0.12), transparent 55%),
+      radial-gradient(900px 700px at 50% 110%, rgba(245, 158, 11, 0.10), transparent 60%),
+      var(--bg);
+  }
+
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(6, 9, 18, 0.6);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  header.site.scrolled {
+    border-bottom-color: var(--border);
+    background: rgba(6, 9, 18, 0.85);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 1.05rem;
+  }
+  .brand .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--indigo-2), var(--cyan));
+    color: #060912;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.5);
+  }
+  .brand small {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: var(--muted-2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-strong);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: var(--surface-strong); border-color: rgba(255,255,255,0.28); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--indigo-2), var(--cyan));
+    color: #05070e;
+    border-color: transparent;
+    box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.7);
+  }
+  .btn-primary:hover { box-shadow: 0 16px 40px -12px rgba(34, 211, 238, 0.6); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+
+  section { padding: 96px 0; position: relative; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 12px var(--emerald);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 72px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.3rem, 6vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 26px auto 22px;
+    max-width: 15ch;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(115deg, var(--indigo) 0%, var(--cyan) 45%, var(--emerald) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+    max-width: 62ch;
+    margin: 0 auto 34px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    min-width: 150px;
+    padding: 18px 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .stat b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, var(--muted));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat span { font-size: 0.8rem; color: var(--muted-2); }
+
+  .section-head {
+    max-width: 720px;
+    margin-bottom: 52px;
+  }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 18px 0 14px;
+  }
+  .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+  .thread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .thread-text p { color: var(--muted); margin-bottom: 16px; }
+  .thread-text strong { color: var(--text); font-weight: 600; }
+  .thread-pull {
+    margin-top: 26px;
+    padding: 20px 22px;
+    border-left: 3px solid var(--indigo);
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), transparent);
+    border-radius: 0 12px 12px 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .venn {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 420px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+  }
+  .venn-core {
+    position: absolute;
+    z-index: 3;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+    line-height: 1.15;
+    color: #05070e;
+    background: radial-gradient(circle at 30% 30%, #fff, var(--cyan));
+    box-shadow: 0 0 60px rgba(34, 211, 238, 0.5);
+  }
+  .venn-circle {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 9%;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .venn-c1 {
+    transform: translate(-22%, -20%);
+    border-color: rgba(129, 140, 248, 0.75);
+    background: rgba(129, 140, 248, 0.10);
+    color: var(--indigo);
+  }
+  .venn-c2 {
+    transform: translate(22%, -20%);
+    border-color: rgba(52, 211, 153, 0.75);
+    background: rgba(52, 211, 153, 0.10);
+    color: var(--emerald);
+  }
+  .venn-c3 {
+    transform: translate(0, 24%);
+    border-color: rgba(251, 191, 36, 0.75);
+    background: rgba(251, 191, 36, 0.10);
+    color: var(--amber);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+    overflow: hidden;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(160deg, var(--accent), transparent 45%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-strong);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card[data-accent="indigo"] { --accent: var(--indigo); }
+  .card[data-accent="emerald"] { --accent: var(--emerald); }
+  .card[data-accent="amber"] { --accent: var(--amber); }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent);
+  }
+  .card-icon svg { width: 25px; height: 25px; }
+  .card-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 5px 11px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .card .repo {
+    font-size: 0.78rem;
+    color: var(--muted-2);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    margin-bottom: 16px;
+    word-break: break-all;
+  }
+  .card p.desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    flex: 1;
+  }
+  .card ul li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .card ul li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+  }
+  .chip {
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: auto;
+  }
+  .card-link svg { width: 15px; height: 15px; transition: transform 0.25s ease; }
+  .card-link:hover svg { transform: translate(3px, -3px); }
+
+  .axes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .axis {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .axis:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+  .axis .num {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .axis h4 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+  .axis p { font-size: 0.9rem; color: var(--muted); }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .principle {
+    padding: 26px 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .principle:hover { background: var(--surface-strong); border-color: var(--border-strong); }
+  .principle .pi {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+  }
+  .principle .pi svg { width: 21px; height: 21px; }
+  .principle h4 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 8px; }
+  .principle p { font-size: 0.85rem; color: var(--muted); }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .flow-step {
+    padding: 30px 24px;
+    position: relative;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    transition: background 0.3s ease;
+  }
+  .flow-step:last-child { border-right: none; }
+  .flow-step:hover { background: var(--surface-strong); }
+  .flow-step .fs-num {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted-2);
+    margin-bottom: 14px;
+  }
+  .flow-step h4 { font-family: var(--font-display); font-size: 1.02rem; margin-bottom: 8px; }
+  .flow-step p { font-size: 0.84rem; color: var(--muted); }
+
+  .cta-band {
+    text-align: center;
+    padding: 64px 32px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background:
+      radial-gradient(600px 300px at 50% 0%, rgba(99, 102, 241, 0.18), transparent 70%),
+      linear-gradient(180deg, var(--surface-strong), var(--surface));
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .cta-band p { color: var(--muted); max-width: 54ch; margin: 0 auto 28px; }
+
+  footer.site {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    margin-top: 40px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-inner p { font-size: 0.84rem; color: var(--muted-2); }
+  .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.84rem; color: var(--muted); transition: color 0.2s ease; }
+  .footer-links a:hover { color: var(--text); }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.08s; }
+  .reveal.d2 { transition-delay: 0.16s; }
+  .reveal.d3 { transition-delay: 0.24s; }
+
+  @media (max-width: 980px) {
+    .thread { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: repeat(2, 1fr); }
+    .flow-step:nth-child(2) { border-right: none; }
+    .flow-step:nth-child(1), .flow-step:nth-child(2) { border-bottom: 1px solid var(--border); }
+    .axes { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    section { padding: 68px 0; }
+    .nav-links {
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 12px 24px 20px;
+      background: rgba(6, 9, 18, 0.97);
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .nav-links .btn { margin-top: 12px; justify-content: center; }
+    .nav-toggle { display: block; }
+    .principles { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .flow-step { border-right: none; border-bottom: 1px solid var(--border); }
+    .flow-step:last-child { border-bottom: none; }
+    .hero-stats .stat { flex: 1 1 40%; min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .eyebrow .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="grid-overlay"></div>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark">S</span>
+      <span>snflx<small>Ingeniería de Sistemas / TI</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#relacion">La relación</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#ejes">Ejes</a>
+      <a href="#principios">Principios</a>
+      <a class="btn btn-primary" href="https://github.com/snflx" target="_blank" rel="noopener">
+        Ver GitHub
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow reveal"><span class="dot"></span>Tres repositorios · Una misma visión</span>
+    <h1 class="reveal d1">Auditar sistemas con <span class="grad">inteligencia artificial</span></h1>
+    <p class="lead reveal d2">
+      Tres proyectos de <strong>snflx</strong> que se complementan: una skill que audita la técnica,
+      una web que evalúa la ética y un laboratorio que mide el riesgo. Juntos dibujan una misma
+      idea: usar la IA como apoyo para tomar mejores decisiones sobre sistemas informáticos.
+    </p>
+    <div class="hero-cta reveal d2">
+      <a class="btn btn-primary" href="#proyectos">Explorar los proyectos</a>
+      <a class="btn btn-ghost" href="#relacion">Descubrir la relación</a>
+    </div>
+    <div class="hero-stats reveal d3">
+      <div class="stat"><b>3</b><span>proyectos conectados</span></div>
+      <div class="stat"><b>3</b><span>dimensiones de auditoría</span></div>
+      <div class="stat"><b>MIT</b><span>licencia abierta</span></div>
+      <div class="stat"><b>IA</b><span>como copiloto, no reemplazo</span></div>
+    </div>
+  </section>
+
+  <section id="relacion" class="wrap">
+    <div class="thread">
+      <div class="thread-text">
+        <span class="eyebrow reveal">El hilo conductor</span>
+        <div class="section-head" style="margin-bottom:22px;">
+          <h2 class="reveal d1">Evaluar un sistema desde tres ángulos</h2>
+        </div>
+        <p class="reveal d1">
+          Un sistema informático no falla solo por su código. Falla por su <strong>arquitectura</strong>,
+          por decisiones <strong>éticas</strong> que excluyen a personas y por <strong>riesgos operativos</strong>
+          que nadie midió a tiempo. Estos tres proyectos atacan, cada uno, una de esas capas.
+        </p>
+        <p class="reveal d2">
+          <strong>skill-asistente-profesional</strong> aporta la mirada técnica: inventaría un proyecto,
+          lo evalúa contra una rúbrica de 8 dimensiones y entrega un informe accionable.
+          <strong>EthicalCheck_Web</strong> aporta la mirada ética: audita accesibilidad, privacidad,
+          transparencia y lenguaje inclusivo de una página pública. <strong>AI Decision Lab</strong>
+          aporta la mirada de riesgo: convierte datos operativos en una clasificación de riesgo
+          con recomendaciones.
+        </p>
+        <p class="reveal d2">
+          Los tres comparten el mismo ADN: <strong>evidencia auditable</strong>, resultados que se
+          explican, límites declarados con honestidad y una IA que <strong>no decide por el ingeniero</strong>.
+        </p>
+        <div class="thread-pull reveal d3">
+          De la auditoría técnica a la ética y de ahí al riesgo: una misma disciplina,
+          tres formas de cuidar los sistemas y a quienes los usan.
+        </div>
+      </div>
+
+      <div class="reveal d2" aria-hidden="true">
+        <div class="venn">
+          <div class="venn-circle venn-c1">Técnica</div>
+          <div class="venn-circle venn-c2">Ética</div>
+          <div class="venn-circle venn-c3">Riesgo</div>
+          <div class="venn-core">Evaluación<br/>integral<br/>con IA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Los tres proyectos</span>
+      <h2 class="reveal d1">Una trilogía de evaluación</h2>
+      <p class="reveal d2">Cada repositorio cubre una dimensión distinta del mismo objetivo: entender y mejorar un sistema informático.</p>
+    </div>
+
+    <div class="projects-grid">
+      <article class="card reveal" data-accent="indigo">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <span class="card-tag">Técnica</span>
+        </div>
+        <h3>Auditor Técnico con Gemini</h3>
+        <div class="repo">skill-asistente-profesional</div>
+        <p class="desc">Una skill de Gemini que automatiza la auditoría técnica de proyectos de software: inventaría con evidencia, evalúa con rúbrica y entrega un informe priorizado.</p>
+        <ul>
+          <li>Escáner determinista de archivos, lenguajes y señales de riesgo</li>
+          <li>Rúbrica de 8 dimensiones: estructura, seguridad, calidad, escalabilidad y más</li>
+          <li>Informe con hallazgos por severidad y plan impacto × esfuerzo</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Gemini Skill</span>
+          <span class="chip">Python</span>
+          <span class="chip">AGENTS.md</span>
+        </div>
+        <a class="card-link" href="https://github.com/snflx/skill-asistente-profesional" target="_blank" rel="noopener">
+          Ver repositorio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <article class="card reveal d1" data-accent="emerald">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 12h2M18 12h2"/></svg>
+          </div>
+          <span class="card-tag">Ética</span>
+        </div>
+        <h3>EthicalCheck Web</h3>
+        <div class="repo">EthicalCheck_Web</div>
+        <p class="desc">MVP de evaluación preliminar de accesibilidad, privacidad/transparencia y lenguaje inclusivo en una página pública, con puntuaciones auditables y evidencia.</p>
+        <ul>
+          <li>Auditoría HTML: alt, formularios, idioma, jerarquía de encabezados y privacidad</li>
+          <li>Resultados parciales, cobertura visible y puntuación limitada a 95</li>
+          <li>Exportación JSON/CSV con validación de URL y sin ejecutar contenido</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Flask</span>
+          <span class="chip">Tailwind</span>
+        </div>
+        <a class="card-link" href="https://github.com/snflx/EthicalCheck_Web" target="_blank" rel="noopener">
+          Ver repositorio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <article class="card reveal d2" data-accent="amber">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-4 3 3 4-6"/></svg>
+          </div>
+          <span class="card-tag">Riesgo</span>
+        </div>
+        <h3>AI Decision Lab</h3>
+        <div class="repo">IA-para-la-detección-y-prevención-de-riesgos…</div>
+        <p class="desc">Landing que simula cómo la IA apoya la detección y prevención de riesgos en sistemas informáticos, convirtiendo datos operativos en una decisión informada.</p>
+        <ul>
+          <li>Modelo de reglas y puntuación ponderada de 7 variables</li>
+          <li>Clasificación de riesgo (bajo → crítico) y recomendación dinámica</li>
+          <li>Visualización con medidor circular y contribución por factor</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JavaScript</span>
+        </div>
+        <a class="card-link" href="https://github.com/snflx/IA-para-la-detecci-n-y-prevenci-n-de-riesgos-en-sistemas-inform-ticos" target="_blank" rel="noopener">
+          Ver repositorio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section id="ejes" class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Cómo se conectan</span>
+      <h2 class="reveal d1">Tres ejes, un mismo informe mental</h2>
+      <p class="reveal d2">Cada proyecto responde a una pregunta distinta, pero las tres se necesitan para evaluar un sistema de forma completa.</p>
+    </div>
+    <div class="axes">
+      <div class="axis reveal" style="--accent: var(--indigo);">
+        <div class="num">EJE 01 · TÉCNICA</div>
+        <h4>¿Está bien construido?</h4>
+        <p>La skill de Gemini revisa estructura, dependencias, seguridad, escalabilidad, calidad, observabilidad, documentación y mantenibilidad del proyecto.</p>
+      </div>
+      <div class="axis reveal d1" style="--accent: var(--emerald);">
+        <div class="num">EJE 02 · ÉTICA</div>
+        <h4>¿Es justo y accesible?</h4>
+        <p>EthicalCheck Web examina accesibilidad, privacidad, transparencia y lenguaje inclusivo para detectar barreras que excluyen a las personas.</p>
+      </div>
+      <div class="axis reveal d2" style="--accent: var(--amber);">
+        <div class="num">EJE 03 · RIESGO</div>
+        <h4>¿Qué tan probable es que falle?</h4>
+        <p>AI Decision Lab traduce usuarios, errores, recursos, mantenimiento y criticidad en un nivel de riesgo con recomendaciones claras.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios" class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Principios compartidos</span>
+      <h2 class="reveal d1">Lo que los une va más allá del tema</h2>
+      <p class="reveal d2">Los tres proyectos repiten las mismas decisiones de diseño y los mismos valores.</p>
+    </div>
+    <div class="principles">
+      <div class="principle reveal">
+        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h4>IA como copiloto</h4>
+        <p>Ninguno decide por el ingeniero: informan, explican y sugieren. La decisión final sigue siendo humana.</p>
+      </div>
+      <div class="principle reveal d1">
+        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h4>Evidencia auditable</h4>
+        <p>Resultados con cobertura, puntuación y justificación. Nada de cajas negras: todo se puede revisar.</p>
+      </div>
+      <div class="principle reveal d2">
+        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h4>Límites declarados</h4>
+        <p>Advierten lo que no son: ni certificación, ni modelo entrenado, ni reemplazo del criterio profesional.</p>
+      </div>
+      <div class="principle reveal d3">
+        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18 22 12 16 6"/><path d="m8 6-6 6 6 6"/></svg></div>
+        <h4>Abierto y académico</h4>
+        <p>Licencia MIT, código público y foco en el ejercicio profesional de Ingeniería de Sistemas / TI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">El recorrido</span>
+      <h2 class="reveal d1">Cómo se encadenan en la práctica</h2>
+      <p class="reveal d2">Un flujo real de evaluación que combina los tres proyectos de principio a fin.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step reveal">
+        <div class="fs-num">PASO 01</div>
+        <h4>Inventariar</h4>
+        <p>La skill escanea el proyecto y genera un inventario determinista con señales de riesgo.</p>
+      </div>
+      <div class="flow-step reveal d1">
+        <div class="fs-num">PASO 02</div>
+        <h4>Auditar lo técnico y lo ético</h4>
+        <p>Se evalúan las 8 dimensiones técnicas y, en paralelo, la accesibilidad y privacidad de la web.</p>
+      </div>
+      <div class="flow-step reveal d2">
+        <div class="fs-num">PASO 03</div>
+        <h4>Medir el riesgo</h4>
+        <p>Los datos operativos se convierten en un nivel de riesgo con sus factores principales.</p>
+      </div>
+      <div class="flow-step reveal d3">
+        <div class="fs-num">PASO 04</div>
+        <h4>Decidir</h4>
+        <p>El ingeniero recibe evidencia priorizada y decide con criterio, no a ciegas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band reveal">
+      <span class="eyebrow"><span class="dot"></span>Repositorios públicos</span>
+      <h2>Explora la trilogía en GitHub</h2>
+      <p>Todo el código, la documentación y los informes están disponibles en la cuenta de snflx bajo licencia MIT.</p>
+      <a class="btn btn-primary" href="https://github.com/snflx?tab=repositories" target="_blank" rel="noopener">
+        Ir a los repositorios
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-inner">
+    <p>snflx · Juan Pablo Sánchez Florez — Ingeniería de Sistemas / TI</p>
+    <div class="footer-links">
+      <a href="https://github.com/snflx/skill-asistente-profesional" target="_blank" rel="noopener">Auditor Técnico</a>
+      <a href="https://github.com/snflx/EthicalCheck_Web" target="_blank" rel="noopener">EthicalCheck Web</a>
+      <a href="https://github.com/snflx/IA-para-la-detecci-n-y-prevenci-n-de-riesgos-en-sistemas-inform-ticos" target="_blank" rel="noopener">AI Decision Lab</a>
+      <a href="https://github.com/snflx" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.querySelector('header.site');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  navLinks.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
